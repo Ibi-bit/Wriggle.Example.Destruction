@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <UseWriggleVisualEffects>true</UseWriggleVisualEffects>
+    <UseWrigglePhysics>true</UseWrigglePhysics>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>WriggleDestruction</RootNamespace>
+    <AssemblyName>WriggleDestruction</AssemblyName>
+    <Version>0.1.0</Version>
+    <!-- Lets the game run on a newer .NET if 8 itself isn't installed. -->
+    <RollForward>Major</RollForward>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AllowUnsafeBlocks Condition="'$(UseWrigglePhysics)' == 'true'">true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Pinned to Raylib-cs 7.0.1: rlImgui-cs 3.2.0 (the raylib 7.0 compatible line)
+      was built against exactly this version. Letting them float independently
+      can pull in a newer raylib whose native ABI no longer matches ImGui's backend.
+    -->
+    <PackageReference Include="Raylib-cs" Version="7.0.1" />
+    <PackageReference Include="rlImgui-cs" Version="3.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Everything under Content/ is copied to the output folder, e.g. textures, fonts, audio. -->
+    <Content Include="Content/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseWriggleSound)' == 'true'">
+    <PackageReference Include="ILGPU" Version="1.5.3" />
+    <PackageReference Include="ManagedBass" Version="4.0.2" />
+    <Content Include="Modules/Wriggle.Sound/footsteps/**/*" Link="Content/audio/footsteps/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Modules/Wriggle.Sound/libs/linux-x64/libbass.so" Link="libbass.so" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Core is always available through the submodule. Optional modules stay out of the base build. -->
+    <Compile Remove="Modules/**/bin/**/*.cs" />
+    <Compile Remove="Modules/**/obj/**/*.cs" />
+    <Compile Remove="Modules/Wriggle.VisualEffects/**/*.cs" />
+    <Compile Remove="Modules/Wriggle.Physics/**/*.cs" />
+    <Compile Remove="Modules/Wriggle.Sound/**/*.cs" />
+    <Compile Include="Modules/Wriggle.Sound/Sound/**/*.cs"
+             Condition="'$(UseWriggleSound)' == 'true'" />
+    <Compile Include="Modules/Wriggle.VisualEffects/**/*.cs"
+             Condition="'$(UseWriggleVisualEffects)' == 'true'" />
+    <Compile Include="Modules/Wriggle.Physics/**/*.cs"
+             Condition="'$(UseWrigglePhysics)' == 'true'" />
+  </ItemGroup>
+
+</Project>
