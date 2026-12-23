@@ -2,6 +2,10 @@
 
 ![Destruction example](screenshot.png)
 
+[![Video: bangs heard from a sealed bunker, before and after blowing a hole in it](media/destruction.png)](media/destruction.mp4)
+
+▶ [Watch with sound](media/destruction.mp4): bangs heard from a sealed bunker, before and after blowing a hole in it.
+
 A small destructible-terrain sandbox example for [Wriggle](https://github.com/Ibi-bit/Wriggle).
 
 It teaches the **Sound** module (the terrain is the walls: bangs are muffled through stone, travel round corners, and come through clearly once you blow a hole), the **Physics** module (hilly pixel terrain, gravity, `CircleBody` balls, and `ExplosionAreaEffect` carving and radial impulses) and the **VisualEffects** module (`ExplosionEffect`).
