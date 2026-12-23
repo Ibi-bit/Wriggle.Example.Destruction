@@ -106,6 +106,8 @@ public sealed class Game : IDisposable
 
     public void Dispose()
     {
+        // Closing the window doesn't switch scenes, so let the last one clean up (it stops the sound thread).
+        _scenes.Current?.OnExit();
         rlImGui.Shutdown();
         Raylib.CloseAudioDevice();
         Raylib.CloseWindow();

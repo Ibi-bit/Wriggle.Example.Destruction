@@ -7,3 +7,6 @@
 [submodule "Modules/Wriggle.Physics"]
 	path = Modules/Wriggle.Physics
 	url = https://github.com/Ibi-bit/Wriggle.Physics.git
+[submodule "Modules/Wriggle.Sound"]
+	path = Modules/Wriggle.Sound
+	url = https://github.com/Ibi-bit/Wriggle.Sound.git

@@ -3,6 +3,7 @@
   <PropertyGroup>
     <UseWriggleVisualEffects>true</UseWriggleVisualEffects>
     <UseWrigglePhysics>true</UseWrigglePhysics>
+    <UseWriggleSound>true</UseWriggleSound>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -14,6 +15,7 @@
     <RollForward>Major</RollForward>
     <InvariantGlobalization>true</InvariantGlobalization>
     <AllowUnsafeBlocks Condition="'$(UseWrigglePhysics)' == 'true'">true</AllowUnsafeBlocks>
+    <AllowUnsafeBlocks Condition="'$(UseWriggleSound)' == 'true'">true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
@@ -33,9 +35,7 @@
 
   <ItemGroup Condition="'$(UseWriggleSound)' == 'true'">
     <PackageReference Include="ILGPU" Version="1.5.3" />
-    <PackageReference Include="ManagedBass" Version="4.0.2" />
-    <Content Include="Modules/Wriggle.Sound/footsteps/**/*" Link="Content/audio/footsteps/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="Modules/Wriggle.Sound/libs/linux-x64/libbass.so" Link="libbass.so" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Modules/Wriggle.Sound/audio/*.wav" Link="Content/audio/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
